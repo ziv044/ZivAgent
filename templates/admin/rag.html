@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Knowledge Base - ZivAgent{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <div class="page-header">
+        <h2>Knowledge Base (RAG)</h2>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+        <form id="search-form">
+            <input type="text" id="search-query" placeholder="Search knowledge...">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+
+    <!-- Stats -->
+    <div class="rag-stats" id="rag-stats">
+        <div class="stat">
+            <span class="stat-label">Total Documents:</span>
+            <span class="stat-value" id="total-docs">-</span>
+        </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filters">
+        <select id="type-filter" onchange="loadDocuments()">
+            <option value="">All Types</option>
+            <option value="user_fact">User Facts</option>
+            <option value="preference">Preferences</option>
+            <option value="context">Context</option>
+            <option value="goal_context">Goal Context</option>
+            <option value="finance_insight">Finance Insights</option>
+        </select>
+    </div>
+
+    <!-- Documents List -->
+    <div class="documents-list" id="documents-list">
+        <p class="empty-state">Loading...</p>
+    </div>
+
+    <!-- Search Results -->
+    <div class="search-results" id="search-results" style="display: none;">
+        <h3>Search Results</h3>
+        <div id="results-container"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/admin.js"></script>
+<script>
+    loadDocuments();
+    loadRagStats();
+
+    document.getElementById('search-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const query = document.getElementById('search-query').value;
+        if (!query) return;
+
+        const response = await fetch('/api/admin/rag/search?query=' + encodeURIComponent(query) + '&top_k=10', {
+            method: 'POST'
+        });
+        const data = await response.json();
+
+        const resultsDiv = document.getElementById('search-results');
+        const container = document.getElementById('results-container');
+
+        if (data.results.length === 0) {
+            container.innerHTML = '<p class="empty-state">No results found</p>';
+        } else {
+            container.innerHTML = data.results.map(doc => `
+                <div class="document-card">
+                    <div class="doc-type">${doc.document_type}</div>
+                    <div class="doc-content">${doc.content}</div>
+                    <div class="doc-meta">
+                        Relevance: ${(doc.relevance_score * 100).toFixed(0)}%
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        resultsDiv.style.display = 'block';
+    });
+
+    async function loadRagStats() {
+        const response = await fetch('/api/admin/rag/stats');
+        const stats = await response.json();
+        document.getElementById('total-docs').textContent = stats.total_documents;
+    }
+
+    async function deleteDocument(id) {
+        if (!confirm('Delete this document?')) return;
+
+        await fetch(`/api/admin/rag/documents/${id}`, { method: 'DELETE' });
+        loadDocuments();
+        loadRagStats();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ZivAgent{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>ZivAgent</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="{% if request.url.path == '/' %}active{% endif %}">Chat</a></li>
+                <li><a href="/admin" class="{% if request.url.path == '/admin' %}active{% endif %}">Dashboard</a></li>
+                <li><a href="/admin/reminders" class="{% if '/reminders' in request.url.path %}active{% endif %}">Reminders</a></li>
+                <li><a href="/admin/goals" class="{% if '/goals' in request.url.path %}active{% endif %}">Goals</a></li>
+                <li><a href="/admin/finance" class="{% if '/finance' in request.url.path %}active{% endif %}">Finance</a></li>
+                <li><a href="/admin/rag" class="{% if '/rag' in request.url.path %}active{% endif %}">Knowledge</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

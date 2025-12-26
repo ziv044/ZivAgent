@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ZivAgent{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Dashboard</h2>
+
+    <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+            <h3>Reminders</h3>
+            <div class="stat-value" id="reminder-count">-</div>
+            <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-card">
+            <h3>Goals</h3>
+            <div class="stat-value" id="goal-count">-</div>
+            <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-card">
+            <h3>This Month</h3>
+            <div class="stat-value" id="monthly-net">-</div>
+            <div class="stat-label">Net Savings</div>
+        </div>
+        <div class="stat-card">
+            <h3>Knowledge</h3>
+            <div class="stat-value" id="rag-count">-</div>
+            <div class="stat-label">Documents</div>
+        </div>
+    </div>
+
+    <div class="dashboard-sections">
+        <section class="dashboard-section">
+            <h3>Upcoming Reminders</h3>
+            <div id="upcoming-reminders" class="list-container">
+                <p class="empty-state">Loading...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h3>Active Goals</h3>
+            <div id="active-goals" class="list-container">
+                <p class="empty-state">Loading...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h3>Recent Transactions</h3>
+            <div id="recent-transactions" class="list-container">
+                <p class="empty-state">Loading...</p>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/admin.js"></script>
+<script>
+    loadDashboard();
+</script>
+{% endblock %}

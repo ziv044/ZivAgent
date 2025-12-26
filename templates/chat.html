@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - ZivAgent{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>Chat with Your Assistant</h2>
+        <button id="new-chat" class="btn btn-secondary">New Chat</button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        <div class="message assistant">
+            <div class="message-content">
+                Hello! I'm your personal assistant. I can help you with:
+                <ul>
+                    <li>Managing reminders and maintenance tasks</li>
+                    <li>Tracking goals and habits</li>
+                    <li>Managing your finances</li>
+                    <li>Remembering important things about you</li>
+                </ul>
+                How can I help you today?
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-input-container">
+        <form id="chat-form">
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/chat.js"></script>
+{% endblock %}
